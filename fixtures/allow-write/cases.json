@@ -1,0 +1,58 @@
+[
+  {
+    "operation": "allow-write",
+    "case": "positive",
+    "inputs": {
+      "id": "premise",
+      "actor": "ledger",
+      "role": "writer",
+      "layer": 1
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  },
+  {
+    "operation": "allow-write",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "actor": "view",
+      "role": "writer",
+      "layer": 1
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "allow-write",
+    "case": "boundary",
+    "inputs": {
+      "id": "premise",
+      "actor": "ledger",
+      "role": "writer",
+      "layer": 2
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  },
+  {
+    "operation": "allow-write",
+    "case": "conflict",
+    "inputs": {
+      "id": "conflict",
+      "actor": "ledger",
+      "role": "writer",
+      "layer": 1
+    },
+    "expect": {
+      "status": "conflicting",
+      "value": null
+    }
+  }
+]

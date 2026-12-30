@@ -1,0 +1,172 @@
+{
+  "contract": "software-commons/1.0",
+  "dataset": "software-design-index-fixture-allow-write",
+  "edition": "0.1.0",
+  "source": "61e846a4f0c40ec0a1e4f763d783f84bbf1ef5fa7597c43f877e9ef35381b29e",
+  "requires": [
+    "rule"
+  ],
+  "coverage": {
+    "scope": "Verify the owner, role and highest mutable layer for a direct state change.",
+    "limitations": [
+      "Synthetic assumptions only. No real subject or release."
+    ],
+    "exclusions": {
+      "certification": "No qualified evidence or peer releases."
+    }
+  },
+  "schema": {
+    "id": "software-design-index/allow-write",
+    "edition": "0.1.0",
+    "fields": {
+      "owner": "string",
+      "roles": "strings",
+      "maxLayer": "integer"
+    }
+  },
+  "rules": {
+    "edition": "0.1.0",
+    "operations": {
+      "allow-write": {
+        "kind": "rule",
+        "explanation": "Verify the owner, role and highest mutable layer for a direct state change.",
+        "evidence": [
+          "fixture"
+        ],
+        "output": "boolean",
+        "inputs": {
+          "actor": "string",
+          "role": "string",
+          "layer": "integer"
+        },
+        "expression": {
+          "all": [
+            {
+              "eq": [
+                {
+                  "input": "actor"
+                },
+                {
+                  "field": "owner"
+                }
+              ]
+            },
+            {
+              "contains": [
+                {
+                  "field": "roles"
+                },
+                {
+                  "input": "role"
+                }
+              ]
+            },
+            {
+              "lte": [
+                {
+                  "const": 0
+                },
+                {
+                  "input": "layer"
+                }
+              ]
+            },
+            {
+              "lte": [
+                {
+                  "input": "layer"
+                },
+                {
+                  "field": "maxLayer"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "evidence": {
+    "fixture": {
+      "revision": "1",
+      "locator": "synthetic/allow-write/fixture",
+      "status": "supported"
+    },
+    "premise": {
+      "revision": "1",
+      "locator": "synthetic/allow-write/premise",
+      "status": "supported"
+    },
+    "conflict": {
+      "revision": "1",
+      "locator": "synthetic/allow-write/conflict",
+      "status": "conflicting"
+    }
+  },
+  "records": [
+    {
+      "id": "premise",
+      "label": "premise",
+      "aliases": [],
+      "links": [],
+      "evidence": [
+        "fixture"
+      ],
+      "facts": {
+        "owner": {
+          "value": "ledger",
+          "evidence": [
+            "premise"
+          ]
+        },
+        "roles": {
+          "value": [
+            "writer",
+            "compensator"
+          ],
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "maxLayer": {
+          "value": 2,
+          "evidence": [
+            "fixture"
+          ]
+        }
+      }
+    },
+    {
+      "id": "conflict",
+      "label": "conflict",
+      "aliases": [],
+      "links": [],
+      "evidence": [
+        "fixture"
+      ],
+      "facts": {
+        "owner": {
+          "value": "ledger",
+          "evidence": [
+            "conflict"
+          ]
+        },
+        "roles": {
+          "value": [
+            "writer",
+            "compensator"
+          ],
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "maxLayer": {
+          "value": 2,
+          "evidence": [
+            "fixture"
+          ]
+        }
+      }
+    }
+  ]
+}

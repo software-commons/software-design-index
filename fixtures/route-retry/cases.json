@@ -1,0 +1,58 @@
+[
+  {
+    "operation": "route-retry",
+    "case": "positive",
+    "inputs": {
+      "id": "premise",
+      "actor": "saga",
+      "partial": true,
+      "step": 2
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  },
+  {
+    "operation": "route-retry",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "actor": "saga",
+      "partial": true,
+      "step": 8
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "route-retry",
+    "case": "boundary",
+    "inputs": {
+      "id": "premise",
+      "actor": "saga",
+      "partial": true,
+      "step": 7
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  },
+  {
+    "operation": "route-retry",
+    "case": "conflict",
+    "inputs": {
+      "id": "conflict",
+      "actor": "saga",
+      "partial": true,
+      "step": 2
+    },
+    "expect": {
+      "status": "conflicting",
+      "value": null
+    }
+  }
+]
