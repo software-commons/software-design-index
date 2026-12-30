@@ -1,0 +1,137 @@
+[
+  {
+    "operation": "retain-single-writer",
+    "case": "positive",
+    "inputs": {
+      "id": "premise",
+      "coordinator": "ledger",
+      "writer": "ledger",
+      "writerCount": 1,
+      "routesToOwner": false
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  },
+  {
+    "operation": "retain-single-writer",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "coordinator": "ledger",
+      "writer": "ledger",
+      "writerCount": 2,
+      "routesToOwner": false
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "retain-single-writer",
+    "case": "boundary",
+    "inputs": {
+      "id": "premise",
+      "coordinator": "dispatcher",
+      "writer": "ledger",
+      "writerCount": 1,
+      "routesToOwner": true
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  },
+  {
+    "operation": "retain-single-writer",
+    "case": "conflict",
+    "inputs": {
+      "id": "conflict",
+      "coordinator": "ledger",
+      "writer": "ledger",
+      "writerCount": 1,
+      "routesToOwner": false
+    },
+    "expect": {
+      "status": "conflicting",
+      "value": null
+    }
+  },
+  {
+    "operation": "retain-single-writer",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "coordinator": "dispatcher",
+      "writer": "ledger",
+      "writerCount": 1,
+      "routesToOwner": false
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "retain-single-writer",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "coordinator": "dispatcher",
+      "writer": "dispatcher",
+      "writerCount": 1,
+      "routesToOwner": true
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "retain-single-writer",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "coordinator": "dispatcher",
+      "writer": "ledger",
+      "writerCount": 2,
+      "routesToOwner": true
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "retain-single-writer",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "coordinator": "unknown",
+      "writer": "ledger",
+      "writerCount": 1,
+      "routesToOwner": true
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "retain-single-writer",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "coordinator": "ledger",
+      "writer": "ledger",
+      "writerCount": 0,
+      "routesToOwner": false
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  }
+]

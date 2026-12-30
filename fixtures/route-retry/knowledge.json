@@ -1,0 +1,146 @@
+{
+  "contract": "software-commons/1.0",
+  "dataset": "software-design-index-fixture-route-retry",
+  "edition": "0.1.0",
+  "source": "332f0d47415ebffb0d3b7574f3dbc69a4658df2e823942f6945fc8968068f34a",
+  "requires": [
+    "rule"
+  ],
+  "coverage": {
+    "scope": "After partial completion route retries to the coordinator only while the compensation window remains open.",
+    "limitations": [
+      "Synthetic assumptions only. No real subject or release."
+    ],
+    "exclusions": {
+      "certification": "No qualified evidence or peer releases."
+    }
+  },
+  "schema": {
+    "id": "software-design-index/route-retry",
+    "edition": "0.1.0",
+    "fields": {
+      "coordinator": "string",
+      "cutoff": "integer"
+    }
+  },
+  "rules": {
+    "edition": "0.1.0",
+    "operations": {
+      "route-retry": {
+        "kind": "rule",
+        "explanation": "After partial completion route retries to the coordinator only while the compensation window remains open.",
+        "evidence": [
+          "fixture"
+        ],
+        "output": "boolean",
+        "inputs": {
+          "actor": "string",
+          "partial": "boolean",
+          "step": "integer"
+        },
+        "expression": {
+          "all": [
+            {
+              "eq": [
+                {
+                  "field": "coordinator"
+                },
+                {
+                  "input": "actor"
+                }
+              ]
+            },
+            {
+              "input": "partial"
+            },
+            {
+              "lte": [
+                {
+                  "const": 0
+                },
+                {
+                  "input": "step"
+                }
+              ]
+            },
+            {
+              "lt": [
+                {
+                  "input": "step"
+                },
+                {
+                  "field": "cutoff"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "evidence": {
+    "fixture": {
+      "revision": "1",
+      "locator": "synthetic/route-retry/fixture",
+      "status": "supported"
+    },
+    "premise": {
+      "revision": "1",
+      "locator": "synthetic/route-retry/premise",
+      "status": "supported"
+    },
+    "conflict": {
+      "revision": "1",
+      "locator": "synthetic/route-retry/conflict",
+      "status": "conflicting"
+    }
+  },
+  "records": [
+    {
+      "id": "premise",
+      "label": "premise",
+      "aliases": [],
+      "links": [],
+      "evidence": [
+        "fixture"
+      ],
+      "facts": {
+        "coordinator": {
+          "value": "saga",
+          "evidence": [
+            "premise"
+          ]
+        },
+        "cutoff": {
+          "value": 8,
+          "evidence": [
+            "fixture"
+          ]
+        }
+      }
+    },
+    {
+      "id": "conflict",
+      "label": "conflict",
+      "aliases": [],
+      "links": [],
+      "evidence": [
+        "fixture"
+      ],
+      "facts": {
+        "coordinator": {
+          "value": "saga",
+          "evidence": [
+            "conflict"
+          ]
+        },
+        "cutoff": {
+          "value": 8,
+          "evidence": [
+            "fixture"
+          ]
+        }
+      }
+    }
+  ]
+}

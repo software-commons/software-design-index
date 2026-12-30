@@ -1,0 +1,203 @@
+{
+  "contract": "software-commons/1.0",
+  "dataset": "software-design-index-fixture-compare-availability",
+  "edition": "0.1.0",
+  "source": "f6bcad59ae3617cce0a792a87cffdd8cd73f30afa3b17c058518899e88538242",
+  "requires": [
+    "rule"
+  ],
+  "coverage": {
+    "scope": "For the assigned recovery component, check whether a matched pair of equal observation windows records more available minutes after the change. Missing measurements leave the effect open. The comparison does not establish causality.",
+    "limitations": [
+      "Synthetic assumptions only. No real subject or release."
+    ],
+    "exclusions": {
+      "certification": "No qualified evidence or peer releases."
+    }
+  },
+  "schema": {
+    "id": "software-design-index/compare-availability",
+    "edition": "0.1.0",
+    "fields": {
+      "component": "string",
+      "minutes": "integer",
+      "workload": "string"
+    }
+  },
+  "rules": {
+    "edition": "0.1.0",
+    "operations": {
+      "compare-availability": {
+        "kind": "rule",
+        "explanation": "For the assigned recovery component, check whether a matched pair of equal observation windows records more available minutes after the change. Missing measurements leave the effect open. The comparison does not establish causality.",
+        "evidence": [
+          "fixture"
+        ],
+        "output": "boolean",
+        "inputs": {
+          "component": "string",
+          "workload": "string",
+          "observedPair": "boolean",
+          "beforeWindow": "integer",
+          "afterWindow": "integer",
+          "beforeUp": "integer",
+          "afterUp": "integer"
+        },
+        "expression": {
+          "all": [
+            {
+              "eq": [
+                {
+                  "input": "component"
+                },
+                {
+                  "field": "component"
+                }
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "input": "workload"
+                },
+                {
+                  "field": "workload"
+                }
+              ]
+            },
+            {
+              "input": "observedPair"
+            },
+            {
+              "eq": [
+                {
+                  "input": "beforeWindow"
+                },
+                {
+                  "field": "minutes"
+                }
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "input": "afterWindow"
+                },
+                {
+                  "field": "minutes"
+                }
+              ]
+            },
+            {
+              "lte": [
+                {
+                  "const": 0
+                },
+                {
+                  "input": "beforeUp"
+                }
+              ]
+            },
+            {
+              "lt": [
+                {
+                  "input": "beforeUp"
+                },
+                {
+                  "input": "afterUp"
+                }
+              ]
+            },
+            {
+              "lte": [
+                {
+                  "input": "afterUp"
+                },
+                {
+                  "field": "minutes"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "evidence": {
+    "fixture": {
+      "revision": "1",
+      "locator": "synthetic/compare-availability/fixture",
+      "status": "supported"
+    },
+    "premise": {
+      "revision": "1",
+      "locator": "synthetic/compare-availability/premise",
+      "status": "supported"
+    },
+    "conflict": {
+      "revision": "1",
+      "locator": "synthetic/compare-availability/conflict",
+      "status": "conflicting"
+    }
+  },
+  "records": [
+    {
+      "id": "premise",
+      "label": "premise",
+      "aliases": [],
+      "links": [],
+      "evidence": [
+        "fixture"
+      ],
+      "facts": {
+        "component": {
+          "value": "reconciler",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "minutes": {
+          "value": 60,
+          "evidence": [
+            "premise"
+          ]
+        },
+        "workload": {
+          "value": "dispatch",
+          "evidence": [
+            "fixture"
+          ]
+        }
+      }
+    },
+    {
+      "id": "conflict",
+      "label": "conflict",
+      "aliases": [],
+      "links": [],
+      "evidence": [
+        "fixture"
+      ],
+      "facts": {
+        "component": {
+          "value": "reconciler",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "minutes": {
+          "value": 60,
+          "evidence": [
+            "conflict"
+          ]
+        },
+        "workload": {
+          "value": "dispatch",
+          "evidence": [
+            "fixture"
+          ]
+        }
+      }
+    }
+  ]
+}
