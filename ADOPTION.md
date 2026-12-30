@@ -19,6 +19,8 @@ Compare a single writer with delegated state change. Reverse dependencies and se
 
 - [allow-write](fixtures/allow-write/knowledge.json) — Verify the owner, role and highest mutable layer for a direct state change. The conflict case disputes `owner`.
 - [route-retry](fixtures/route-retry/knowledge.json) — After partial completion route retries to the coordinator only while the compensation window remains open. The conflict case disputes `coordinator`.
+- [retain-single-writer](fixtures/retain-single-writer/knowledge.json) — Compare centralized coordination with delegated coordination. Each must retain one ledger writer. A delegate must route writes back to the owner. The conflict case disputes `owner`.
+- [compare-availability](fixtures/compare-availability/knowledge.json) — For the assigned recovery component, check whether a matched pair of equal observation windows records more available minutes after the change. Missing measurements leave the effect open. The comparison does not establish causality. The conflict case disputes `minutes`.
 
 The supported state models a premise inside a synthetic fixture only.
 Source is SHA-256 of the compact, sorted JSON array containing the records array

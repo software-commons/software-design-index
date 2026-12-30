@@ -1,0 +1,178 @@
+{
+  "contract": "software-commons/1.0",
+  "dataset": "software-design-index-fixture-retain-single-writer",
+  "edition": "0.1.0",
+  "source": "817816387a8ac48d948ed527834006f03233efbf429f650da6167fc0bcfda4f8",
+  "requires": [
+    "rule"
+  ],
+  "coverage": {
+    "scope": "Compare centralized coordination with delegated coordination. Each must retain one ledger writer. A delegate must route writes back to the owner.",
+    "limitations": [
+      "Synthetic assumptions only. No real subject or release."
+    ],
+    "exclusions": {
+      "certification": "No qualified evidence or peer releases."
+    }
+  },
+  "schema": {
+    "id": "software-design-index/retain-single-writer",
+    "edition": "0.1.0",
+    "fields": {
+      "owner": "string",
+      "delegate": "string",
+      "writers": "integer"
+    }
+  },
+  "rules": {
+    "edition": "0.1.0",
+    "operations": {
+      "retain-single-writer": {
+        "kind": "rule",
+        "explanation": "Compare centralized coordination with delegated coordination. Each must retain one ledger writer. A delegate must route writes back to the owner.",
+        "evidence": [
+          "fixture"
+        ],
+        "output": "boolean",
+        "inputs": {
+          "coordinator": "string",
+          "writer": "string",
+          "writerCount": "integer",
+          "routesToOwner": "boolean"
+        },
+        "expression": {
+          "all": [
+            {
+              "eq": [
+                {
+                  "field": "owner"
+                },
+                {
+                  "input": "writer"
+                }
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "input": "writerCount"
+                },
+                {
+                  "field": "writers"
+                }
+              ]
+            },
+            {
+              "any": [
+                {
+                  "eq": [
+                    {
+                      "field": "owner"
+                    },
+                    {
+                      "input": "coordinator"
+                    }
+                  ]
+                },
+                {
+                  "all": [
+                    {
+                      "eq": [
+                        {
+                          "field": "delegate"
+                        },
+                        {
+                          "input": "coordinator"
+                        }
+                      ]
+                    },
+                    {
+                      "input": "routesToOwner"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "evidence": {
+    "fixture": {
+      "revision": "1",
+      "locator": "synthetic/retain-single-writer/fixture",
+      "status": "supported"
+    },
+    "premise": {
+      "revision": "1",
+      "locator": "synthetic/retain-single-writer/premise",
+      "status": "supported"
+    },
+    "conflict": {
+      "revision": "1",
+      "locator": "synthetic/retain-single-writer/conflict",
+      "status": "conflicting"
+    }
+  },
+  "records": [
+    {
+      "id": "premise",
+      "label": "premise",
+      "aliases": [],
+      "links": [],
+      "evidence": [
+        "fixture"
+      ],
+      "facts": {
+        "owner": {
+          "value": "ledger",
+          "evidence": [
+            "premise"
+          ]
+        },
+        "delegate": {
+          "value": "dispatcher",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "writers": {
+          "value": 1,
+          "evidence": [
+            "fixture"
+          ]
+        }
+      }
+    },
+    {
+      "id": "conflict",
+      "label": "conflict",
+      "aliases": [],
+      "links": [],
+      "evidence": [
+        "fixture"
+      ],
+      "facts": {
+        "owner": {
+          "value": "ledger",
+          "evidence": [
+            "conflict"
+          ]
+        },
+        "delegate": {
+          "value": "dispatcher",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "writers": {
+          "value": 1,
+          "evidence": [
+            "fixture"
+          ]
+        }
+      }
+    }
+  ]
+}

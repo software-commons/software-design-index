@@ -2,7 +2,7 @@
 
 Compare ways to organize software responsibilities, state and dependencies.
 
-The [adoption proposal](ADOPTION.md) includes executable, synthetic examples for allow-write, route-retry. The charter below describes intended coverage. Research, protected adoption, qualification and distribution remain open.
+The [adoption proposal](ADOPTION.md) includes executable, synthetic examples for allow-write, route-retry, retain-single-writer, compare-availability. The charter below describes intended coverage. Research, protected adoption, qualification and distribution remain open.
 
 ## Intended coverage
 

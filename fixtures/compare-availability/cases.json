@@ -1,0 +1,236 @@
+[
+  {
+    "operation": "compare-availability",
+    "case": "positive",
+    "inputs": {
+      "id": "premise",
+      "component": "reconciler",
+      "workload": "dispatch",
+      "observedPair": true,
+      "beforeWindow": 60,
+      "afterWindow": 60,
+      "beforeUp": 51,
+      "afterUp": 57
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  },
+  {
+    "operation": "compare-availability",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "component": "reconciler",
+      "workload": "dispatch",
+      "observedPair": false,
+      "beforeWindow": 60,
+      "afterWindow": 60,
+      "beforeUp": 51,
+      "afterUp": 57
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "compare-availability",
+    "case": "boundary",
+    "inputs": {
+      "id": "premise",
+      "component": "reconciler",
+      "workload": "dispatch",
+      "observedPair": true,
+      "beforeWindow": 60,
+      "afterWindow": 60,
+      "beforeUp": 59,
+      "afterUp": 60
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  },
+  {
+    "operation": "compare-availability",
+    "case": "conflict",
+    "inputs": {
+      "id": "conflict",
+      "component": "reconciler",
+      "workload": "dispatch",
+      "observedPair": true,
+      "beforeWindow": 60,
+      "afterWindow": 60,
+      "beforeUp": 51,
+      "afterUp": 57
+    },
+    "expect": {
+      "status": "conflicting",
+      "value": null
+    }
+  },
+  {
+    "operation": "compare-availability",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "component": "reconciler",
+      "workload": "dispatch",
+      "observedPair": true,
+      "beforeWindow": 60,
+      "afterWindow": 60,
+      "beforeUp": 57,
+      "afterUp": 57
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "compare-availability",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "component": "reconciler",
+      "workload": "dispatch",
+      "observedPair": true,
+      "beforeWindow": 60,
+      "afterWindow": 60,
+      "beforeUp": 58,
+      "afterUp": 57
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "compare-availability",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "component": "reconciler",
+      "workload": "dispatch",
+      "observedPair": true,
+      "beforeWindow": 60,
+      "afterWindow": 60,
+      "beforeUp": -1,
+      "afterUp": 57
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "compare-availability",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "component": "reconciler",
+      "workload": "dispatch",
+      "observedPair": true,
+      "beforeWindow": 60,
+      "afterWindow": 60,
+      "beforeUp": 51,
+      "afterUp": 61
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "compare-availability",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "component": "reconciler",
+      "workload": "dispatch",
+      "observedPair": true,
+      "beforeWindow": 59,
+      "afterWindow": 60,
+      "beforeUp": 51,
+      "afterUp": 57
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "compare-availability",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "component": "reconciler",
+      "workload": "dispatch",
+      "observedPair": true,
+      "beforeWindow": 60,
+      "afterWindow": 59,
+      "beforeUp": 51,
+      "afterUp": 57
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "compare-availability",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "component": "reconciler",
+      "workload": "archive",
+      "observedPair": true,
+      "beforeWindow": 60,
+      "afterWindow": 60,
+      "beforeUp": 51,
+      "afterUp": 57
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "compare-availability",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "component": "queue",
+      "workload": "dispatch",
+      "observedPair": true,
+      "beforeWindow": 60,
+      "afterWindow": 60,
+      "beforeUp": 51,
+      "afterUp": 57
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "compare-availability",
+    "case": "boundary",
+    "inputs": {
+      "id": "premise",
+      "component": "reconciler",
+      "workload": "dispatch",
+      "observedPair": true,
+      "beforeWindow": 60,
+      "afterWindow": 60,
+      "beforeUp": 0,
+      "afterUp": 1
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  }
+]

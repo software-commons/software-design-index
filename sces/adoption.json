@@ -53,6 +53,41 @@
         "derived"
       ],
       "targeted_review": true
+    },
+    "retain-single-writer": {
+      "scope_dimensions": [
+        "pattern",
+        "component",
+        "context",
+        "owner",
+        "delegate",
+        "writers"
+      ],
+      "categories": [
+        "documented",
+        "normative",
+        "reported",
+        "descriptive",
+        "derived"
+      ],
+      "targeted_review": true
+    },
+    "compare-availability": {
+      "scope_dimensions": [
+        "pattern",
+        "component",
+        "context",
+        "minutes",
+        "workload"
+      ],
+      "categories": [
+        "documented",
+        "normative",
+        "reported",
+        "descriptive",
+        "derived"
+      ],
+      "targeted_review": true
     }
   }
 }
