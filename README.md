@@ -4,6 +4,13 @@ Compare ways to organize software responsibilities, state and dependencies.
 
 The [adopted review process](ADOPTION.md) includes executable, synthetic examples for allow-write, route-retry, retain-single-writer, compare-availability. The charter below describes intended coverage. Scientific review, qualification and distribution remain open.
 
+## Check a design reference
+
+Use the [companion study](research/study.md) to inspect exact editions and
+reproduce a passage by line number. Compare stated responsibilities and
+direct access rules before testing an indirect route. Evidence decisions
+remain open.
+
 ## Intended coverage
 
 Architectural and design patterns, component roles, interfaces between roles, constraints and tradeoffs.
