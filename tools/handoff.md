@@ -50,6 +50,10 @@ supplied order. It never repairs, filters or merges logs.
   delivery, a committed write, a reliable design or an effect on availability.
   Every result remains unqualified.
 
+An attempt log describes one sequence. To check whether a design **admits**
+an indirect route to mutable state, [trace a dependency path](dependency_paths.md)
+under a separate, explicit layering rule.
+
 ## Input limits
 
 Use exactly the fields shown. Supply one UTF-8 JSON object of at most
