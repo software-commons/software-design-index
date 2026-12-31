@@ -62,6 +62,13 @@ effect stays unknown. Even the synthetic increase from 51 to 57 minutes has
 no evidence linking it to either design. Structure alone supplies no
 observations of availability or reliability.
 
+## Did the same attempt reach the writer?
+
+[Follow a retry through one attempt](tools/handoff.md) using a synthetic
+event log. Swap the job or attempt on the final write. The role checks
+still pass, but the log no longer matches. Compare direct and delegated
+coordination and distinguish an incomplete log from a second write.
+
 ## Evidence and limitations
 
 Original pattern descriptions, architecture records and reference designs should expose assumptions and alternatives. A structural choice alone cannot establish reliability.
